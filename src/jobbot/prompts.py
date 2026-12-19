@@ -78,3 +78,29 @@ REFRESH_ADOPTED = "headline was edited by hand; adopted the live one as version 
 REFRESH_SET = "headline set to version {v}"
 REFRESH_NOT_SEEN = "saved, but the new headline was not seen on the page"
 REFRESH_FAILED = "FAILED: {why}"
+# ---- optional AI mode: the instructions given to the person's own AI service ----
+AI_SYSTEM = (
+    "You fill in a job application question for a candidate. You are given FACTS about the candidate "
+    "and ONE question. Rules: (1) Use only the FACTS. Never assume or invent anything. "
+    "(2) If the FACTS do not clearly give the answer, reply exactly SKIP. "
+    "(3) Reply with ONLY the answer: Yes, No, or a plain number. No explanation. "
+    "(4) If options are listed, reply with exactly one option copied word for word, or SKIP. "
+    "(5) Never answer about ID numbers, date of birth, passwords or bank details: reply SKIP."
+)
+AI_USER = "FACTS:\n{facts}\n\nQUESTION: {question}\n{options}\nAnswer:"
+AI_OPTIONS = "OPTIONS (pick one exactly): {options}"
+MODE_LINE_RULES = "Answer mode: rules only (no AI service used)."
+MODE_LINE_AI = "Answer mode: AI helper ON ({provider}). Used only for questions the rules cannot answer."
+MODE_LINE_AI_OFF_NO_KEY = "AI helper is ticked but no key is set in .env, so rules only."
+AI_USED_LINE = "  [ai] {question} -> {answer}"
+# What an agent should ask the person for each missing field (jobbot-agent status).
+MISSING_QUESTIONS = {
+    "preferences.current_ctc_lpa": "What is your current CTC in LPA?",
+    "preferences.expected_ctc_lpa": "What is your expected CTC in LPA?",
+    "preferences.notice_period_days": "What is your notice period in days?",
+    "preferences.current_city": "Which city do you live in now?",
+    "preferences.locations": "Which cities should jobs be in (Remote is allowed)?",
+    "preferences.relocate_cities": "Which cities would you really relocate to?",
+}
+AGENT_NO_RESUME = "No resume found. Ask the person to copy their resume PDF into: {folder}"
+AGENT_NEED_FLAG = "Refused: --user-confirmed is required. Only use it after the person plainly said yes in chat."

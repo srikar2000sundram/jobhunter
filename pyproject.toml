@@ -17,6 +17,7 @@ dependencies = [
 jobbot = "jobbot.interfaces.terminal:main"        # terminal menu
 jobbot-ui = "jobbot.interfaces.web.app:main"      # web UI
 jobbot-run = "jobbot.interfaces.runner:main"      # non-interactive runs (used by the UI)
+jobbot-agent = "jobbot.interfaces.agent_cli:main"      # JSON commands for AI coding agents
 jobbot-refresh = "jobbot.interfaces.refresh_cli:main"  # twice-a-day Naukri headline refresh
 
 [dependency-groups]

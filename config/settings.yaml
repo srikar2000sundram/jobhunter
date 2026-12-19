@@ -86,3 +86,12 @@ refresh:
   task_prefix: JobbotRefresh    # name of the Windows scheduled tasks
   task_minutes_limit: 15
   after_save_wait_ms: 3000
+# Optional AI mode (off unless the person sets a key in .env AND ticks it in the Profile tab).
+# Only used for screening questions the built-in rules could not answer.
+ai:
+  timeout_seconds: 30
+  max_tokens: 40
+  anthropic_url: https://api.anthropic.com/v1/messages
+  anthropic_version: "2023-06-01"
+  openai_base_url: https://api.openai.com/v1      # any OpenAI-compatible server works (set JOBBOT_AI_BASE_URL)
+  max_text_answer_chars: 12                       # a text answer longer than this is rejected

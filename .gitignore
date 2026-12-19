@@ -11,3 +11,4 @@ runs/
 profile.yaml
 resume/
 *.pdf
+.claude/settings.local.json

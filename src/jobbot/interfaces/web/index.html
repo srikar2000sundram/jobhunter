@@ -125,6 +125,9 @@ function vProfile(){const p=S.profile;if(!p){$('#main').innerHTML='<h1>Profile</
  <div class="card"><h2>Your own answer rules</h2><p class="hint">First matching rule wins. "Match" is a pattern on the question text, for example <code>face.to.face</code>.</p>
   <table id="rules"><tr><th>Question contains (pattern)</th><th>Answer</th><th></th></tr>${(a.rules||[]).map(r=>ruleRow(r.match,r.answer)).join('')}</table>
   <p style="margin-top:12px"><button class="btn sec sm" onclick="$('#rules').insertAdjacentHTML('beforeend',ruleRow('',''));dirty=true">+ Add a rule</button></p></div>
+ <div class="card"><h2>Answer mode</h2><p class="hint">Default: <b>rules only</b>, no AI service. Optionally use your own AI service for screening questions the rules cannot answer. It is asked only those questions, with your skills, years, CTC and notice period (never your name, email or phone). Answers must be Yes/No, a number or a listed option, otherwise the question is skipped.</p>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="ai" ${(p.ai||{}).enabled?'checked':''} ${S.ai_configured?'':'disabled'} onchange="dirty=true"> Use my AI helper</label>
+  <p class="hint" style="margin:8px 0 0">${S.ai_configured?'A key is set in .env.':'No key in .env yet, so this stays off. See the manual, section 13.'} Now: <b>${esc(S.mode_line)}</b></p></div>
  <div class="card"><h2>Profile refresh (Naukri headline, twice a day)</h2><p class="hint">Morning sets version B, evening puts your original headline (A) back, so your profile shows as recently updated. Version B is only used after you approve it, and every word must be true.</p>
   <label class="f">Version B headline <span class="badge ${(p.refresh||{}).headline_b?'b-you':'b-need'}">${(p.refresh||{}).headline_b?'your input':'needs you'}</span></label>
   <textarea id="hb" rows="3" oninput="dirty=true">${esc((p.refresh||{}).headline_b||'')}</textarea>
@@ -150,6 +153,7 @@ async function saveProfile(){const sy={};document.querySelectorAll('[data-sk]').
   answers:{total_years:nv('#ty'),skill_years:sy,rules,reviewed:$('#rv').checked},
   connect:{my_title:$('#mt').value.trim(),note_limit:nv('#nl')},
   refresh:{headline_b:$('#hb').value.trim(),approved:$('#ha').checked},
+  ai:{enabled:$('#ai').checked},
   limits:{naukri_applies_per_day:nv('#l1'),linkedin_applies_per_day:nv('#l2'),connection_requests_per_day:nv('#l3'),messages_per_day:nv('#l4')}};
  await post('/api/profile',body);dirty=false;await load();toast('Profile saved')}
 /* ---------- run tab ---------- */

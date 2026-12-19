@@ -46,3 +46,19 @@ RUN_LOG_FILENAME_RE = re.compile(r"[0-9_]+_[a-z_]+\.csv")
 HEADLINE_BACKUP_FILE = "headline_a.txt"       # inside the data folder: the original headline (version A)
 REFRESH_LOG_FILE = "refresh.log"
 REFRESH_VERSIONS = ("a", "b")
+# Optional AI mode
+AI_PROVIDERS = ("anthropic", "openai")
+AI_SKIP = "SKIP"
+MODE_RULES, MODE_AI = "rules", "ai"
+# Agent command line (jobbot-agent): which profile fields an agent may set, and their type.
+# Confirmations (answers.reviewed, refresh.approved) are NOT here: they have their own command.
+AGENT_SETTABLE = {
+    "preferences.current_ctc_lpa": "num", "preferences.expected_ctc_lpa": "num",
+    "preferences.notice_period_days": "num", "preferences.experience_years": "num",
+    "preferences.current_city": "str", "preferences.locations": "list",
+    "preferences.relocate_cities": "list", "preferences.target_titles": "list",
+    "preferences.blocked_title_words": "list", "preferences.blocked_companies": "list",
+    "connect.my_title": "str", "connect.note_limit": "num", "answers.total_years": "num",
+    "refresh.headline_b": "str", "ai.enabled": "bool",
+}
+AGENT_CONFIRMS = {"answers": "answers.reviewed", "headline": "refresh.approved"}

@@ -19,6 +19,7 @@ from jobbot.core import profile_store
 from jobbot.config import cfg
 
 from jobbot import prompts as P
+from jobbot.core import ai
 from jobbot.constants import APPLY_TARGETS, SITES as SITE_NAMES, TODO_STATUSES
 from jobbot.paths import PROFILE, RESUME_DIR, RUNS
 
@@ -198,6 +199,7 @@ class JobBot(cmd.Cmd):
         for k in ("locations", "notice_period_days"):
             if prof["preferences"].get(k) in (None, []):
                 print(f"Note: '{k}' is empty; questions about it will be skipped.")
+        print(ai.mode_line(prof))
         which = ["naukri", "linkedin"] if "both" in sites else [s for s in sites if s != "both"]
         for extra in ("connect", "message"):
             if extra in sites and extra not in which:

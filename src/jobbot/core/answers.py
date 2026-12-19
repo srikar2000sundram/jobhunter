@@ -1,11 +1,15 @@
 """Answer screening questions ONLY from the profile. Unknown means None (skip).
+Rules first; an optional AI helper (core/ai.py) is asked only about what the rules cannot answer.
 
 Hard rule: never answer ID numbers, date of birth, passwords or bank details
 (pattern in config/filters.yaml > never_answer_pattern).
 """
 import re
 
+from jobbot import prompts as P
 from jobbot.config import cfg
+from jobbot.constants import MODE_AI
+from jobbot.core import ai
 
 YES, NO = "Yes", "No"
 
@@ -27,6 +31,8 @@ class Answers:
         self.skills = [s.lower() for s in self.c.get("skills_found_in_resume", [])]
         self.never = re.compile(cfg("filters.never_answer_pattern"), re.I)
         self.cities = set(cfg("filters.city_words"))
+        # Optional AI helper: only when a key is set AND the person ticked it. Otherwise None.
+        self.helper = ai.Helper(prof) if ai.mode(prof) == MODE_AI else None
 
     def core(self, question):
         """Returns 'Yes'/'No'/a number as text/None."""
@@ -78,15 +84,29 @@ class Answers:
                     return YES
         return None
 
+    def _blocked(self, question):
+        q = _norm(question)
+        return not q or bool(self.never.search(q))
+
+    def _ask_ai(self, question, options=None):
+        """Only for questions the rules could not answer, never for the never-answer list."""
+        if not self.helper or self._blocked(question):
+            return None
+        ans = self.helper.answer(question, options)
+        if ans:
+            print(P.AI_USED_LINE.format(question=question[:80], answer=ans), flush=True)
+        return ans
+
     def for_text(self, question):
-        return self.core(question)
+        ans = self.core(question)
+        return ans if ans is not None else self._ask_ai(question)
 
     def for_choice(self, question, options):
         """Return the exact option text to click, or None."""
+        opts = [o for o in options if o.strip()]
         ans = self.core(question)
         if ans is None:
-            return None
-        opts = [o for o in options if o.strip()]
+            return self._ask_ai(question, opts)
         low = [_norm(o) for o in opts]
         a = _norm(ans)
         for o, l in zip(opts, low):

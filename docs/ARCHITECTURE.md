@@ -8,16 +8,16 @@ Naukri and LinkedIn themselves (through a Chrome window you can see).
 ```mermaid
 flowchart TD
     subgraph Person["The person"]
-        R[Resume PDF<br/>dropped in resume/]
-        UI[Web page<br/>python ui.py]
-        TERM[Terminal menu<br/>python jobbot.py]
+        R[Resume PDF<br/>dropped in data/resume/]
+        UI[Web page<br/>python interfaces/web/app.py]
+        TERM[Terminal menu<br/>python interfaces/terminal.py]
     end
 
     subgraph Core["Core (Python)"]
-        RP[resume_parser.py<br/>reads PDF, finds name, years, skills]
-        PROF[(profile.yaml<br/>your facts and answers)]
-        ANS[answers.py<br/>answers questions from the profile only]
-        COM[common.py<br/>limits, pacing, logs, filters, browser]
+        RP[core/resume_parser.py<br/>reads PDF, finds name, years, skills]
+        PROF[(data/profile.yaml<br/>your facts and answers)]
+        ANS[core/answers.py<br/>answers questions from the profile only]
+        COM[core/common.py<br/>limits, pacing, logs, filters, browser]
         CFG[config.py]
     end
 
@@ -30,14 +30,14 @@ flowchart TD
     end
 
     subgraph Steps["Steps"]
-        NK[naukri.py<br/>search and apply]
-        LI[linkedin.py<br/>Easy Apply]
-        CN[connect.py<br/>connection requests]
-        MS[message.py<br/>resume messages]
-        TR[tracker.py<br/>company-site todo list]
+        NK[sites/naukri.py<br/>search and apply]
+        LI[sites/linkedin.py<br/>Easy Apply]
+        CN[sites/connect.py<br/>connection requests]
+        MS[sites/message.py<br/>resume messages]
+        TR[services/tracker.py<br/>company-site todo list]
     end
 
-    subgraph Out["Outputs (runs/)"]
+    subgraph Out["Outputs (data/runs/)"]
         LOGS[(run CSV logs<br/>with links)]
         TODO[(company_site_jobs.csv)]
         STATE[(state.json<br/>daily counts, seen jobs)]
@@ -50,7 +50,7 @@ flowchart TD
 
     R --> RP --> PROF
     UI --> RP
-    UI -->|starts| RUN[runner.py]
+    UI -->|starts| RUN[interfaces/runner.py]
     TERM --> Steps
     RUN --> Steps
     CFG --> Config
@@ -75,7 +75,7 @@ flowchart TD
 sequenceDiagram
     actor P as Person
     participant App as jobbot
-    participant Prof as profile.yaml
+    participant Prof as data/profile.yaml
     participant B as Chrome (Playwright)
     participant Site as Naukri / LinkedIn
 
@@ -154,18 +154,18 @@ flowchart TD
 
 | File | Role |
 |---|---|
-| `jobbot.py` | Terminal menu |
-| `ui.py`, `ui.html` | Local web page (FastAPI, plain HTML) |
-| `runner.py` | Starts a step without a keyboard (used by the web page) |
-| `resume_parser.py` | PDF to starter profile |
-| `answers.py` | Question to answer, from the profile only |
-| `naukri.py`, `linkedin.py` | Apply steps |
-| `connect.py`, `message.py` | Connection requests, follow-up messages |
-| `tracker.py` | Company-site-only jobs list |
-| `common.py` | Paths, profile load/save, limits, pacing, logs, filters, browser launch |
+| `interfaces/terminal.py` | Terminal menu |
+| `interfaces/web/app.py`, `interfaces/web/index.html` | Local web page (FastAPI, plain HTML) |
+| `interfaces/runner.py` | Starts a step without a keyboard (used by the web page) |
+| `core/resume_parser.py` | PDF to starter profile |
+| `core/answers.py` | Question to answer, from the profile only |
+| `sites/naukri.py`, `sites/linkedin.py` | Apply steps |
+| `sites/connect.py`, `sites/message.py` | Connection requests, follow-up messages |
+| `services/tracker.py` | Company-site-only jobs list |
+| `core/common.py` | Paths, profile load/save, limits, pacing, logs, filters, browser launch |
 | `config.py` + `config/*.yaml` | Every tunable value |
-| `profile.yaml` | One person's facts (created by scan, never shared) |
-| `runs/` | Logs, todo list, counters |
+| `data/profile.yaml` | One person's facts (created by scan, never shared) |
+| `data/runs/` | Logs, todo list, counters |
 | `.browser_profile/` | Saved sign-in sessions (private) |
 
 ## 6. Where "nothing is hardcoded" lives
@@ -177,6 +177,6 @@ flowchart TD
 | Skill words the resume scan looks for, title ideas | `config/skills.yaml` |
 | Blocked words, who to message, never-answer list, question wording | `config/filters.yaml` |
 | Message and note text | `config/templates.yaml` |
-| CTC, cities, years, answers, blocked companies | `profile.yaml` (or the Profile tab) |
+| CTC, cities, years, answers, blocked companies | `data/profile.yaml` (or the Profile tab) |
 
 A missing config key stops the program with a clear message instead of using a hidden default.

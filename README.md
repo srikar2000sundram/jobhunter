@@ -18,6 +18,8 @@ job-hunting steps for you in a Chrome window you can watch.
 | **Follow-up messages** | Messages new connections with your resume. |
 | **Company-site jobs list** | Jobs that only accept applications on the company's own site are saved with links so you can apply yourself. |
 | **Profile refresh** | Twice a day, swaps your Naukri headline between two approved versions so the profile shows as recently updated. |
+| **Two modes** | **Rules mode** (default) needs no AI service. **AI mode** is optional: with your own key, questions the rules cannot answer go to your AI service, with strict checks on the reply. |
+| **Agent-ready** | Open the folder in Claude Code (or a similar agent) and say set up jobbot: it asks for your resume and missing details, then runs the steps safely. See CLAUDE.md. |
 | **Dry run** | Searches and lists what it would do, without applying or sending anything. |
 
 Safety built in: daily limits, pauses between actions, real applying locked until you tick
@@ -31,6 +33,7 @@ uv sync                 # create .venv and install dependencies (once)
 uv run jobbot-ui        # web page: Resume -> Profile -> Run
 uv run jobbot           # or the terminal menu
 uv run pytest           # offline checks
+uv run jobbot-agent status   # JSON status for an AI coding agent
 ```
 
 Needs Google Chrome and [uv](https://docs.astral.sh/uv/). Windows launchers: `start_ui.bat`, `start_terminal.bat`.
@@ -81,8 +84,14 @@ docs/                   MANUAL.md (start here) and ARCHITECTURE.md (diagrams)
 
 ## Documentation
 
-- [docs/MANUAL.md](docs/MANUAL.md): beginner guide to the approach, tools, folder layout and code flow
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): diagrams (file names there predate the `src/jobbot/` layout; see the manual for current paths)
+Start with [docs/README.md](docs/README.md).
+
+- [docs/MANUAL.md](docs/MANUAL.md): beginner guide to the approach, tools, folders and daily use
+- [docs/CODE_FLOW.md](docs/CODE_FLOW.md): how the code flows end to end, with diagrams
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): more detailed diagrams
+- [docs/features/](docs/features/): one page per feature (resume parsing, profile, answer engine, Naukri, LinkedIn,
+  connect, messages, company-site list, profile refresh, AI mode, agent use, web UI, terminal, configuration, logs and safety)
+- [CLAUDE.md](CLAUDE.md): instructions for AI coding agents that operate this repo
 
 ## Privacy
 

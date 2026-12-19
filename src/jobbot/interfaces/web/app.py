@@ -20,6 +20,7 @@ from jobbot.core import common
 from jobbot.core import profile_store
 from jobbot.services import tracker
 from jobbot.core.common import RESUME_DIR, RUNS, load_profile
+from jobbot.core import ai
 from jobbot.sites import profile_refresh
 from jobbot.paths import BROWSER_DIR, ROOT, WEB_DIR
 from jobbot import prompts as P
@@ -80,6 +81,7 @@ def state():
     return {"profile": prof, "pdfs": pdfs, "missing": _missing(prof) if prof else [],
             "running": bool(p and p.poll() is None), "job": JOB["name"], "log": JOB["lines"][-200:],
             "signed_in": BROWSER_DIR.exists(),
+            "ai_configured": ai.configured(), "mode_line": ai.mode_line(prof) if prof else "",
             "suggested_headline": profile_refresh.suggest_headline(prof) if prof else "",
             "defaults": cfg("settings.daily_limits_default"),
             "note_default": cfg("settings.notes.default_note_limit")}
@@ -91,7 +93,7 @@ async def set_profile(req: Request):
     old = load_profile()
     if not old:
         raise HTTPException(400, P.UI_NO_PROFILE)
-    for sec in ("preferences", "answers", "limits", "connect", "refresh"):
+    for sec in ("preferences", "answers", "limits", "connect", "refresh", "ai"):
         if sec in new:
             old.setdefault(sec, {}).update(new[sec])
     profile_store.save(old)                              # records what you changed vs the resume
