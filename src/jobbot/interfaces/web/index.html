@@ -125,9 +125,16 @@ function vProfile(){const p=S.profile;if(!p){$('#main').innerHTML='<h1>Profile</
  <div class="card"><h2>Your own answer rules</h2><p class="hint">First matching rule wins. "Match" is a pattern on the question text, for example <code>face.to.face</code>.</p>
   <table id="rules"><tr><th>Question contains (pattern)</th><th>Answer</th><th></th></tr>${(a.rules||[]).map(r=>ruleRow(r.match,r.answer)).join('')}</table>
   <p style="margin-top:12px"><button class="btn sec sm" onclick="$('#rules').insertAdjacentHTML('beforeend',ruleRow('',''));dirty=true">+ Add a rule</button></p></div>
- <div class="card"><h2>Answer mode</h2><p class="hint">Default: <b>rules only</b>, no AI service. Optionally use your own AI service for screening questions the rules cannot answer. It is asked only those questions, with your skills, years, CTC and notice period (never your name, email or phone). Answers must be Yes/No, a number or a listed option, otherwise the question is skipped.</p>
-  <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="ai" ${(p.ai||{}).enabled?'checked':''} ${S.ai_configured?'':'disabled'} onchange="dirty=true"> Use my AI helper</label>
-  <p class="hint" style="margin:8px 0 0">${S.ai_configured?'A key is set in .env.':'No key in .env yet, so this stays off. See the manual, section 13.'} Now: <b>${esc(S.mode_line)}</b></p></div>
+ <div class="card"><h2>Answer mode: how screening questions are answered</h2>
+  <p class="hint">Two modes. <b>Rules only</b> (default) needs nothing. <b>AI helper</b> also asks <i>your own</i> AI service, but only about questions the rules could not answer.</p>
+  <div style="display:flex;gap:10px;margin-bottom:10px">
+   <label class="btn ${(p.ai||{}).enabled?'ghost':''}" style="cursor:pointer"><input type="radio" name="aimode" value="rules" ${(p.ai||{}).enabled?'':'checked'} onchange="dirty=true;aiPick(this)" style="display:none"> Rules only</label>
+   <label class="btn ${(p.ai||{}).enabled?'':'ghost'}" style="cursor:pointer"><input type="radio" name="aimode" value="ai" ${(p.ai||{}).enabled?'checked':''} onchange="dirty=true;aiPick(this)" style="display:none"> AI helper</label></div>
+  <p class="hint" style="margin:0 0 6px">Current: <b>${esc(S.ai.mode.toUpperCase())}</b> (${esc(S.ai.reason)}). Key in .env: <b>${S.ai.key_configured?'yes ('+esc(S.ai.provider)+', '+esc(S.ai.model)+')':'no'}</b>.
+   Click a mode, then <b>Save profile</b>. AI mode only takes effect when a key is set in <code>.env</code>.</p>
+  <p class="hint" style="margin:0 0 4px"><b>AI does:</b> ${S.ai.ai_does.map(esc).join('; ')}.</p>
+  <p class="hint" style="margin:0 0 10px"><b>AI never:</b> ${S.ai.ai_never.map(esc).join('; ')}.</p>
+  <button class="btn sec sm" onclick="aiTest()">Test AI connection</button> <span id="aitest" class="hint"></span></div>
  <div class="card"><h2>Profile refresh (Naukri headline, twice a day)</h2><p class="hint">Morning sets version B, evening puts your original headline (A) back, so your profile shows as recently updated. Version B is only used after you approve it, and every word must be true.</p>
   <label class="f">Version B headline <span class="badge ${(p.refresh||{}).headline_b?'b-you':'b-need'}">${(p.refresh||{}).headline_b?'your input':'needs you'}</span></label>
   <textarea id="hb" rows="3" oninput="dirty=true">${esc((p.refresh||{}).headline_b||'')}</textarea>
@@ -153,7 +160,7 @@ async function saveProfile(){const sy={};document.querySelectorAll('[data-sk]').
   answers:{total_years:nv('#ty'),skill_years:sy,rules,reviewed:$('#rv').checked},
   connect:{my_title:$('#mt').value.trim(),note_limit:nv('#nl')},
   refresh:{headline_b:$('#hb').value.trim(),approved:$('#ha').checked},
-  ai:{enabled:$('#ai').checked},
+  ai:{enabled:(document.querySelector('input[name=aimode]:checked')||{}).value=='ai'},
   limits:{naukri_applies_per_day:nv('#l1'),linkedin_applies_per_day:nv('#l2'),connection_requests_per_day:nv('#l3'),messages_per_day:nv('#l4')}};
  await post('/api/profile',body);dirty=false;await load();toast('Profile saved')}
 /* ---------- run tab ---------- */
@@ -169,6 +176,8 @@ function vRun(){const dis=S.running?'disabled':'';const b=(c,t,k='')=>`<button c
  <div class="card"><h2>Profile refresh</h2><p class="hint">Set the headline now. Needs a saved Naukri sign-in and an approved version B (Profile tab). Twice-a-day scheduling: see the manual.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap">${b('refresh b','Set version B','sec')}${b('refresh a','Restore version A','sec')}</div></div>
  <div class="card"><h2>Live output ${S.running?'<button class="btn bad sm" style="float:right" onclick="stopRun()">Stop</button>':''}</h2><pre id="log">${esc((S.log||[]).join('\n'))||'Nothing running.'}</pre></div>`}
+function aiPick(i){document.querySelectorAll('input[name=aimode]').forEach(x=>x.parentElement.classList.toggle('ghost',!x.checked))}
+async function aiTest(){$('#aitest').textContent='Testing...';const r=await post('/api/ai/test');$('#aitest').textContent=(r.ok?'OK: ':'Failed: ')+r.message}
 async function runCmd(c){await post('/api/run',{cmd:c});await load();toast('Started: '+c)}
 async function stopRun(){await post('/api/stop');await load();toast('Stopped')}
 /* ---------- todo + logs ---------- */

@@ -82,6 +82,7 @@ def state():
             "running": bool(p and p.poll() is None), "job": JOB["name"], "log": JOB["lines"][-200:],
             "signed_in": BROWSER_DIR.exists(),
             "ai_configured": ai.configured(), "mode_line": ai.mode_line(prof) if prof else "",
+            "ai": ai.status(prof) if prof else None,
             "suggested_headline": profile_refresh.suggest_headline(prof) if prof else "",
             "defaults": cfg("settings.daily_limits_default"),
             "note_default": cfg("settings.notes.default_note_limit")}
@@ -150,6 +151,12 @@ async def run(req: Request):
     else:
         raise HTTPException(400, P.UI_BAD_COMMAND)
     return {"ok": True}
+
+
+@app.post("/api/ai/test")
+def ai_test():
+    ok, msg = ai.test_connection()
+    return {"ok": ok, "message": msg}
 
 
 @app.post("/api/stop")

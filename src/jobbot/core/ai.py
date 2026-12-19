@@ -33,6 +33,35 @@ def mode(prof):
     return MODE_AI if configured() and (prof.get("ai") or {}).get("enabled") else MODE_RULES
 
 
+def status(prof):
+    """Everything about the mode in one place (used by the UI, terminal and agent tool)."""
+    switch = bool((prof.get("ai") or {}).get("enabled"))
+    key = configured()
+    return {"mode": mode(prof), "switch_on": switch, "key_configured": key,
+            "provider": _env("JOBBOT_AI_PROVIDER").lower() or None, "model": _env("JOBBOT_AI_MODEL") or None,
+            "ai_does": P.AI_USES, "ai_never": P.AI_NEVER,
+            "reason": ("switch ON and key set" if switch and key else
+                       "switch ON but no key in .env" if switch else
+                       "switch OFF (default)")}
+
+
+def set_switch(prof, on):
+    """Turn the AI switch on or off. Returns the message to show the person."""
+    prof.setdefault("ai", {})["enabled"] = bool(on)
+    if not on:
+        return P.MODE_SET_RULES
+    return P.MODE_SET_AI.format(provider=_env("JOBBOT_AI_PROVIDER").lower()) if configured() else P.MODE_SET_AI_NOKEY
+
+
+def test_connection():
+    """Send ONE harmless message (no profile facts) to check key, provider and model. Returns (ok, message)."""
+    if not configured():
+        return False, P.MODE_TEST_NO_KEY
+    reply = _call(P.AI_SYSTEM, P.AI_TEST_USER)
+    ok = bool(reply) and "yes" in reply.lower()
+    return ok, (P.MODE_TEST_OK.format(provider=_env("JOBBOT_AI_PROVIDER").lower()) if ok else P.MODE_TEST_FAIL)
+
+
 def mode_line(prof):
     if mode(prof) == MODE_AI:
         return P.MODE_LINE_AI.format(provider=_env("JOBBOT_AI_PROVIDER").lower())

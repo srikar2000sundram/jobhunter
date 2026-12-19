@@ -4,6 +4,8 @@
   jobbot-agent scan                        read the newest resume in data/resume (keeps the person's edits)
   jobbot-agent set <field> <value>         save one value the person told you (see AGENT_SETTABLE)
   jobbot-agent set answers.skill_years.<skill> <years>
+  jobbot-agent mode [rules|ai|test] [--user-confirmed]
+                                           show/switch the answer mode (ai needs --user-confirmed), or test the AI key
   jobbot-agent confirm answers|headline --user-confirmed
                                            only after the person plainly said yes in chat
 
@@ -47,7 +49,7 @@ def status():
             skills=c["skills_found_in_resume"], missing=miss,
             answers_confirmed=bool(prof["answers"].get("reviewed")),
             headline_approved=bool((prof.get("refresh") or {}).get("approved")),
-            mode=ai.mode_line(prof),
+            mode=ai.status(prof),
             ready_for_real_run=not miss and bool(prof["answers"].get("reviewed")),
             ready_for_dry_run=True)
     out(res)
@@ -104,6 +106,22 @@ def confirm(what, user_confirmed):
     out({"confirmed": what})
 
 
+def mode(what, user_confirmed):
+    prof = common.load_profile()
+    if not prof:
+        out({"error": P.MODE_NO_PROFILE}, 1)
+    if what == "test":
+        ok, msg = ai.test_connection()
+        out({"ok": ok, "message": msg}, 0 if ok else 1)
+    if what in ("ai", "rules"):
+        if what == "ai" and not user_confirmed:
+            out({"error": P.AGENT_NEED_FLAG + " AI mode sends question text and profile facts to the person's AI provider."}, 1)
+        msg = ai.set_switch(prof, what == "ai")
+        profile_store.save(prof)
+        out({"message": msg, **ai.status(prof)})
+    out(ai.status(prof))
+
+
 def main():
     ap = argparse.ArgumentParser(prog="jobbot-agent", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -113,12 +131,16 @@ def main():
     s = sub.add_parser("set")
     s.add_argument("field")
     s.add_argument("value")
+    m = sub.add_parser("mode")
+    m.add_argument("what", nargs="?", choices=["rules", "ai", "test"])
+    m.add_argument("--user-confirmed", action="store_true")
     c = sub.add_parser("confirm")
     c.add_argument("what", choices=sorted(AGENT_CONFIRMS))
     c.add_argument("--user-confirmed", action="store_true")
     a = ap.parse_args()
     {"status": status, "scan": scan,
      "set": lambda: set_value(a.field, a.value),
+     "mode": lambda: mode(a.what, a.user_confirmed),
      "confirm": lambda: confirm(a.what, a.user_confirmed)}[a.cmd]()
 
 

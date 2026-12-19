@@ -7,6 +7,7 @@ Nothing tunable is hard-coded. A missing key stops with a clear message that nam
 | Kind of value | Where | Example |
 |---|---|---|
 | Machine settings (folders, port, browser, AI key) | `.env` (copy `.env.example`; git-ignored; no passwords) | `JOBBOT_DATA_DIR`, `JOBBOT_UI_PORT`, `JOBBOT_AI_API_KEY` |
+| AI answer switch | profile (`ai.enabled`): Profile tab, `mode ai/rules`, or `jobbot-agent mode` | on/off, per person |
 | Behaviour numbers | `config/settings.yaml` | daily limits, pauses, search sizes, refresh times, AI timeout |
 | Skill list, resume patterns | `config/skills.yaml` | skills, aliases, title suggestions, date patterns |
 | Blocked words, question patterns, who to message | `config/filters.yaml` | never-answer list, city words, `message_people` |

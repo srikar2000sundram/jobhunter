@@ -13,6 +13,7 @@ reads it, asks for missing details, saves them, and runs the steps safely.
 | `status` | resume files, profile state, `missing` fields with the question to ask, confirmations, mode, `ready_for_real_run` |
 | `scan` | reads the newest PDF, returns roles, skills, minimum skill years (person's edits kept) |
 | `set <field> <value>` | saves one value from a fixed allowed list (`AGENT_SETTABLE` in `constants.py`), or `answers.skill_years.<skill>` |
+| `mode [rules\|ai\|test]` | show the answer mode, switch it (`ai` needs `--user-confirmed`), or test the AI key ([feature 10](10-ai-mode.md)) |
 | `confirm answers\|headline --user-confirmed` | sets "answers are true" or "headline approved". Refuses without the flag |
 
 ## Agent workflow (from `CLAUDE.md`)

@@ -14,6 +14,7 @@
 | `login naukri\|linkedin` | opens Chrome; sign in yourself; press Enter |
 | `apply naukri\|linkedin\|both\|connect\|message [dry] [limit=N]` | runs the steps; prints the answer mode first |
 | `todo`, `todo open N`, `todo done N`, `todo skip N`, `todo all` | company-site jobs |
+| `mode`, `mode rules`, `mode ai`, `mode test` | show or switch the answer mode (rules only / AI helper), or test the AI key. See [feature 10](10-ai-mode.md) |
 | `profile` | prints the profile and what is missing |
 | `report` | latest run log (last 25 rows) |
 | `menu`, `exit` | |

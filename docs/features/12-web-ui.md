@@ -22,6 +22,7 @@ Listens on this computer only (127.0.0.1).
 | `POST /api/reset` | reset one field to the resume value |
 | `POST /api/upload`, `/api/scan` | save and read a PDF (PDF only, size limit, safe file name) |
 | `POST /api/run` | start `login <site>`, `refresh a\|b`, or `apply ...` (only commands matching a fixed pattern) |
+| `POST /api/ai/test` | one harmless message to check the AI key (no profile facts sent) |
 | `POST /api/stop` | stop the running process (only the one the UI started) |
 | `GET /api/todo`, `POST /api/todo/{site}/{id}/{status}` | company-site list |
 | `GET /api/runs`, `/api/runs/{name}` | run logs |

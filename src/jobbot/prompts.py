@@ -19,7 +19,8 @@ MENU = """
   8  Message new connections (HR/managers) with my resume
   9  Dry run (nothing is applied or sent)
   (type `todo` for company-site-only jobs to apply yourself,
-   `profile` to see what is missing, `report` for the latest log)
+   `profile` to see what is missing, `report` for the latest log,
+   `mode` to see or switch rules / AI answering)
   0  Exit
  └──────────────────────────────────────────────┘"""
 
@@ -104,3 +105,16 @@ MISSING_QUESTIONS = {
 }
 AGENT_NO_RESUME = "No resume found. Ask the person to copy their resume PDF into: {folder}"
 AGENT_NEED_FLAG = "Refused: --user-confirmed is required. Only use it after the person plainly said yes in chat."
+# ---- mode switch ----
+MODE_NO_PROFILE = "No profile yet. Scan your resume first."
+MODE_SET_RULES = "Switched to RULES mode. No AI service is used."
+MODE_SET_AI = "Switched to AI mode ({provider}). Used only for questions the rules cannot answer."
+MODE_SET_AI_NOKEY = "Switch saved as ON, but no key is set in .env, so jobbot still runs in rules mode until you add one."
+MODE_TEST_OK = "AI connection works ({provider})."
+MODE_TEST_FAIL = "AI connection failed. Check JOBBOT_AI_PROVIDER, JOBBOT_AI_MODEL, JOBBOT_AI_API_KEY (and JOBBOT_AI_BASE_URL) in .env."
+MODE_TEST_NO_KEY = "No key set in .env. Nothing to test."
+MODE_USAGE = "Use: mode   |   mode rules   |   mode ai   |   mode test"
+AI_TEST_USER = "Reply with exactly one word: Yes"
+AI_USES = ["answers a screening question the rules could not answer (Yes/No, a number, or one listed option)"]
+AI_NEVER = ["choose or rank jobs", "write messages or connection notes", "change your profile",
+            "answer PAN, Aadhaar, date of birth, passwords or bank details", "send your name, email or phone"]

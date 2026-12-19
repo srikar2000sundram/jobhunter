@@ -18,7 +18,7 @@ job-hunting steps for you in a Chrome window you can watch.
 | **Follow-up messages** | Messages new connections with your resume. |
 | **Company-site jobs list** | Jobs that only accept applications on the company's own site are saved with links so you can apply yourself. |
 | **Profile refresh** | Twice a day, swaps your Naukri headline between two approved versions so the profile shows as recently updated. |
-| **Two modes** | **Rules mode** (default) needs no AI service. **AI mode** is optional: with your own key, questions the rules cannot answer go to your AI service, with strict checks on the reply. |
+| **Two answer modes** | **Rules only** (default): no AI service, nothing leaves your computer. **AI helper** (optional): needs your own key in `.env` *and* the switch turned on; only questions the rules cannot answer go to your AI service, and only short checked answers are accepted. Switch with the UI, `mode ai` / `mode rules`, or `jobbot-agent mode`. See [docs/features/10-ai-mode.md](docs/features/10-ai-mode.md). |
 | **Agent-ready** | Open the folder in Claude Code (or a similar agent) and say set up jobbot: it asks for your resume and missing details, then runs the steps safely. See CLAUDE.md. |
 | **Dry run** | Searches and lists what it would do, without applying or sending anything. |
 

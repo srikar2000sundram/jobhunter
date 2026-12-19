@@ -42,6 +42,7 @@ Optional: `uv run jobbot-ui` opens the web UI. Profile refresh (Naukri headline 
 | Command | Purpose |
 |---|---|
 | `jobbot-agent status` / `scan` / `set <field> <value>` / `confirm ...` | setup, JSON output |
+| `jobbot-agent mode [rules\|ai\|test]` | show/switch answer mode. Switching to `ai` needs the person's plain yes first (`--user-confirmed`): their question text and profile facts then go to their AI provider |
 | `jobbot-run login naukri\|linkedin` | person signs in, closes the window |
 | `jobbot-run apply naukri\|linkedin\|both\|connect\|message [dry] [limit=N]` | the actual steps |
 | `jobbot-run refresh a\|b` | set Naukri headline version now |

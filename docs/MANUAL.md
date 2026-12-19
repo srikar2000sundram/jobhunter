@@ -254,32 +254,22 @@ Times are in `config/settings.yaml` under `refresh`. It only edits the headline,
 Results are written to `data/refresh.log`. Tasks run only while the computer is on and you are signed in to Windows.
 ---
 
-## 13. Two modes: rules only, or with your own AI service
+## 13. Two modes: rules only, or AI helper
 
-| | **Rules mode** (default) | **AI mode** (optional) |
-|---|---|---|
-| Needs | nothing | your own AI account and key |
-| Questions the rules can answer (CTC, notice, years, relocation, your own rules) | answered from your profile | same, rules still go first |
-| Questions the rules cannot answer | skipped | asked to your AI service, then checked |
-| Cost / data sent | none | each unanswered question + your skills, years, CTC, notice (never name, email, phone) goes to your provider |
+- **Mode** = how screening questions are answered. Two values: `rules` (default) or `ai`.
+- **Key** = your AI account details in `.env` (the ability). **Switch** = your choice in the profile (the permission).
+- `mode = ai` only if the key is set **and** the switch is on. Otherwise rules only; nothing leaves your computer.
+- AI is asked only about questions the rules could not answer, and only short checked answers (Yes, No, a number, a listed option) are accepted.
 
-AI mode is only used when **both** are true: a key is set in .env, and "Use my AI helper" is ticked in the Profile tab.
-Each run prints which mode it is in. In AI mode, every AI answer is printed in the live output as [ai] question -> answer.
+| Do this | How |
+|---|---|
+| see the mode | terminal `mode` / UI Profile tab / `uv run jobbot-agent mode` |
+| switch | UI click then Save / `mode ai`, `mode rules` / `jobbot-agent mode ai --user-confirmed` |
+| test the key | UI "Test AI connection" / `mode test` |
+| add the key | copy `.env.example` to `.env`, fill the four `JOBBOT_AI_*` lines |
 
-**Set up AI mode**
-1. In .env set JOBBOT_AI_PROVIDER (nthropic or openai; openai also fits any OpenAI-compatible server via
-   JOBBOT_AI_BASE_URL), JOBBOT_AI_MODEL (a model name your account offers) and JOBBOT_AI_API_KEY.
-   Never commit .env (it is git-ignored).
-2. Profile tab -> Answer mode -> tick **Use my AI helper** -> Save.
+Full definitions, what AI does and never does, privacy and failure behaviour: [features/10-ai-mode.md](features/10-ai-mode.md).
 
-**Guards that stay on in AI mode**
-- PAN, Aadhaar, date of birth, passwords, bank details are never sent and never answered.
-- The AI is told to use only the facts and reply SKIP when unsure.
-- A reply is accepted only if it is Yes, No, a short number, or exactly one of the listed options. Anything else is a skip.
-- A network or key error is a skip, not a crash.
-- Real applying still needs "My answers are true". AI answers are not a substitute for checking your facts.
-
-The AI helps only with screening questions. It does not choose jobs, write messages or change your profile.
 ---
 
 ## 14. Using jobbot with an AI coding agent (Claude Code or similar)

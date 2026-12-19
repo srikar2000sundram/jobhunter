@@ -222,6 +222,23 @@ class JobBot(cmd.Cmd):
             finally:
                 ctx.close()
 
+    def do_mode(self, arg):
+        """mode [rules|ai|test]   Show or switch the answer mode (rules only, or your own AI service)."""
+        prof = load_profile()
+        if not prof:
+            print(P.MODE_NO_PROFILE)
+            return
+        w = arg.strip().lower()
+        if w in ("rules", "ai"):
+            print(ai.set_switch(prof, w == "ai"))
+            profile_store.save(prof)
+        elif w == "test":
+            print(ai.test_connection()[1])
+        elif w:
+            print(P.MODE_USAGE)
+        s = ai.status(prof)
+        print(f"Mode: {s['mode'].upper()}  ({s['reason']}; provider {s['provider']}, model {s['model']})")
+
     def do_todo(self, arg):
         """todo | todo open N | todo done N | todo skip N | todo all   Company-site-only jobs to apply yourself."""
         from jobbot.services import tracker
