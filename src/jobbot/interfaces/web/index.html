@@ -1,0 +1,181 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jobbot</title>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#17192b;--mut:#6b7185;--line:#e6e8f0;--pri:#4f46e5;--pri2:#eef0ff;
+--ok:#0e9f6e;--ok2:#e3f8ef;--warn:#b7791f;--warn2:#fff4d6;--bad:#d64545;--bad2:#fdeaea;--info:#2563eb;--info2:#e6efff;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font:14.5px/1.5 Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+aside{width:244px;background:#14162b;color:#c9cde6;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:18px;padding:0 10px 22px}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#22d3ee);display:grid;place-items:center;font-size:16px}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;color:#c9cde6;border:0;background:none;width:100%;text-align:left;font:inherit}
+.nav:hover{background:#1e2142}.nav.on{background:#2a2e5a;color:#fff}
+.num{width:24px;height:24px;border-radius:50%;background:#2a2e5a;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.nav.on .num{background:var(--pri);color:#fff}.nav .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#3a3f6e}
+.dot.ok{background:#34d399!important}.dot.bad{background:#f59e0b!important}
+.side-foot{margin-top:auto;font-size:12.5px;color:#8b90b8;padding:10px}
+main{flex:1;padding:28px 34px 90px;max-width:1120px}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 2px #1b1f3b0a}
+.card h2{font-size:16px;margin:0 0 4px}.card .hint{color:var(--mut);font-size:13px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 20px}
+label.f{display:block;font-weight:600;font-size:13px;margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1px solid #d5d9e6;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #c7cbff;border-color:var(--pri)}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:middle}
+.b-res{background:var(--ok2);color:var(--ok)}.b-edit{background:var(--warn2);color:var(--warn)}
+.b-you{background:var(--info2);color:var(--info)}.b-need{background:var(--bad2);color:var(--bad)}
+a.reset{font-size:11.5px;margin-left:6px;color:var(--pri);cursor:pointer;text-decoration:underline}
+.btn{border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--pri);color:#fff}
+.btn:hover{filter:brightness(1.08)}.btn.sec{background:var(--pri2);color:var(--pri)}.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid #d5d9e6}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:5px 10px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--pri2);color:var(--pri);padding:3px 11px;border-radius:20px;font-size:13px;font-weight:500}
+.chip small{color:var(--mut);margin-left:4px}
+.drop{border:2px dashed #c9cde6;border-radius:var(--r);padding:26px;text-align:center;color:var(--mut);background:#fafbff;cursor:pointer}
+.drop.over{background:var(--pri2);border-color:var(--pri)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:18px}.tl .it{position:relative;margin-bottom:14px}
+.tl .it:before{content:"";position:absolute;left:-25px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.tl b{display:block}.tl span{color:var(--mut);font-size:13px}
+table{border-collapse:collapse;width:100%}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #f0f1f6;vertical-align:middle}td input{max-width:110px}
+.banner{border-radius:12px;padding:12px 16px;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.banner.warn{background:var(--warn2);color:#6b4a07}.banner.ok{background:var(--ok2);color:#0b6b4a}
+.savebar{position:fixed;left:244px;right:0;bottom:0;background:#fffffff2;border-top:1px solid var(--line);padding:12px 34px;display:flex;gap:14px;align-items:center;backdrop-filter:blur(6px)}
+.savebar label{display:flex;gap:8px;align-items:center;font-weight:600}
+pre{background:#0f1226;color:#c7f9e0;padding:14px;border-radius:12px;max-height:360px;overflow:auto;white-space:pre-wrap;font:12.5px/1.5 Consolas,monospace;margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.res{font-weight:600}.r-applied,.r-sent,.r-submitted{color:var(--ok)}.r-skip,.r-dry{color:var(--mut)}.r-failed,.r-error,.r-LIMIT,.r-QUOTA{color:var(--bad)}
+.toast{position:fixed;right:22px;top:20px;background:#14162b;color:#fff;padding:11px 18px;border-radius:11px;box-shadow:0 8px 24px #0004;opacity:0;transform:translateY(-8px);transition:.25s;z-index:9}
+.toast.show{opacity:1;transform:none}.toast.err{background:var(--bad)}
+.stat{display:flex;gap:26px;flex-wrap:wrap}.stat div b{display:block;font-size:20px}.stat div span{color:var(--mut);font-size:12.5px}
+</style></head><body>
+<aside>
+  <div class="brand"><div class="logo">⚡</div>jobbot</div>
+  <div id="nav"></div>
+  <div class="side-foot" id="status">idle</div>
+</aside>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);let S=null,tab='resume',runName=null,dirty=false;
+const TABS=[['resume','Resume'],['profile','Profile'],['run','Run'],['todo','Company-site jobs'],['logs','Run logs']];
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const csv=a=>(a||[]).join(', '),uncsv=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+function toast(m,err){const t=$('#toast');t.textContent=m;t.className='toast show'+(err?' err':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',3200)}
+async function api(u,o){const r=await fetch(u,o);if(!r.ok){let m='Error '+r.status;try{m=(await r.json()).detail||m}catch{}toast(m,true);throw new Error(m)}return r.json()}
+const post=(u,b)=>api(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{})});
+async function load(redraw=true){S=await api('/api/state');if(redraw)draw();else navDraw()}
+function navDraw(){const ok={resume:!!S.profile,profile:S.profile&&!S.missing.length,run:S.signed_in,todo:0,logs:0};
+ $('#nav').innerHTML=TABS.map(([k,v],i)=>`<button class="nav ${k==tab?'on':''}" onclick="go('${k}')"><span class="num">${i+1}</span>${v}<span class="dot ${ok[k]?'ok':(k=='resume'||k=='profile')?'bad':''}"></span></button>`).join('');
+ $('#status').innerHTML=S.running?'<span style="color:#34d399">● running</span><br>'+esc(S.job):'● idle'}
+function go(k){if(dirty&&!confirm('You have unsaved changes. Leave this tab?'))return;dirty=false;tab=k;draw()}
+function draw(){navDraw();({resume:vResume,profile:vProfile,run:vRun,todo:vTodo,logs:vLogs})[tab]()}
+/* ---------- provenance badges ---------- */
+function badge(key,empty){const m=(S.profile||{}).meta||{},ed=(m.edited||[]),base=m.baseline||{};
+ if(ed.includes(key))return `<span class="badge b-edit">edited by you</span>`+(key in base?`<a class="reset" onclick="resetKey('${key.replace(/'/g,"\\'")}')">reset to resume</a>`:'');
+ if(key in base)return '<span class="badge b-res">from resume</span>';
+ return empty?'<span class="badge b-need">needs you</span>':'<span class="badge b-you">your input</span>'}
+async function resetKey(k){await post('/api/reset',{key:k});await load();toast('Back to what the resume says')}
+/* ---------- resume tab ---------- */
+function vResume(){const p=S.profile,c=p&&p.candidate;
+ let h=`<h1>Your resume</h1><p class="sub">Everything in jobbot starts from this file. Change it here or in the Profile tab; your changes are kept when the resume is read again.</p>
+ <div class="card"><h2>Resume file</h2><p class="hint">Drop a PDF here. It is read straight away. A newer file in the resume folder is picked up automatically.</p>
+ <div class="drop" id="drop" onclick="$('#f').click()">Drag a PDF here or click to choose<input type="file" id="f" accept=".pdf" hidden onchange="upload(this.files[0])"></div>
+ <div style="margin-top:12px" class="chips">${S.pdfs.map(n=>`<button class="btn sec sm" onclick="rescan('${esc(n)}')">Read again: ${esc(n)}</button>`).join('')}</div></div>`;
+ if(c){const ed=(p.meta.edited||[]).length;
+ h+=`<div class="card"><h2>${esc(c.name)||'Name not found'}</h2><p class="hint">${esc(c.email)} ${c.phone?' · '+esc(c.phone):''}${c.location_in_resume?' · '+esc(c.location_in_resume):''}</p>
+  <div class="stat"><div><b>${esc(c.years_experience_in_resume??'?')}</b><span>years of experience</span></div><div><b>${c.skills_found_in_resume.length}</b><span>skills found</span></div>
+  <div><b>${c.roles_in_resume.length}</b><span>roles read</span></div><div><b>${ed}</b><span>fields you changed</span></div></div>
+  ${c.degrees_in_resume.length?`<p style="margin:14px 0 0"><span class="badge b-res">education words</span> ${esc(c.degrees_in_resume.join(', '))}</p>`:''}</div>
+ <div class="card"><h2>Experience read from your resume</h2><p class="hint">Titles, companies and dates are copied from the text. Check them; years per skill are counted from these dates.</p>
+  ${c.roles_in_resume.length?`<div class="tl">${c.roles_in_resume.map(r=>`<div class="it"><b>${esc(r.title)}</b><span>${esc([r.company,r.location].filter(Boolean).join(' · '))} · ${esc(r.start)} to ${esc(r.end)} (${r.months} months)</span></div>`).join('')}</div>`:'<i>No dated roles could be read. Years per skill will stay empty until you fill them in the Profile tab.</i>'}</div>
+ <div class="card"><h2>Skills found in the resume</h2><p class="hint">Only words that really appear in the file are listed.</p><div class="chips">${c.skills_found_in_resume.map(s=>{const y=(p.answers.skill_years||{})[s.toLowerCase()];return `<span class="chip">${esc(s)}${y!=null?`<small>${y} yr</small>`:''}</span>`}).join('')}</div></div>
+ <button class="btn" onclick="go('profile')">Next: check your profile →</button>`}
+ $('#main').innerHTML=h;const d=$('#drop');
+ if(d){d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');upload(e.dataTransfer.files[0])}}}
+async function upload(f){if(!f)return;await api('/api/upload',{method:'POST',headers:{'x-filename':f.name},body:await f.arrayBuffer()});await load();toast('Resume read')}
+async function rescan(n){await post('/api/scan',{pdf:n});await load();toast('Resume read again, your edits kept')}
+/* ---------- profile tab ---------- */
+function field(label,id,key,val,type='text',extra=''){const empty=val===null||val===''||val===undefined||(Array.isArray(val)&&!val.length);
+ return `<div><label class="f">${label}${badge(key,empty)}</label><input type="${type}" id="${id}" ${type=='number'?'step="any"':''} value="${esc(Array.isArray(val)?csv(val):val)}" oninput="dirty=true" ${extra}></div>`}
+function vProfile(){const p=S.profile;if(!p){$('#main').innerHTML='<h1>Profile</h1><div class="card">Upload your resume first (step 1).</div>';return}
+ const pr=p.preferences,a=p.answers,cn=p.connect||{},l=p.limits||{},c=p.candidate,D=S.defaults;
+ const skills=[...new Set([...c.skills_found_in_resume.map(s=>s.toLowerCase()),...Object.keys(a.skill_years||{})])].sort();
+ $('#main').innerHTML=`<h1>Your profile</h1><p class="sub">Green means read from your resume. Amber means you changed it. Blue or red is something a resume cannot tell us.</p>
+ ${S.missing.length?`<div class="banner warn">⚠ Still needed: ${S.missing.join(' · ')}</div>`:'<div class="banner ok">✓ Profile is complete.</div>'}
+ <div class="card"><h2>Job search</h2><p class="hint">Where and what to search. Start values come from the resume.</p><div class="grid">
+  ${field('Job titles to search (comma separated)','t','preferences.target_titles',pr.target_titles)}
+  ${field('Job locations (Remote allowed)','lo','preferences.locations',pr.locations)}
+  ${field('Your current city','cc','preferences.current_city',pr.current_city)}
+  ${field('Years of experience (search filter)','ey','preferences.experience_years',pr.experience_years,'number')}</div></div>
+ <div class="card"><h2>About you</h2><p class="hint">A resume does not contain these, so they come from you. Used to answer recruiter questions.</p><div class="grid">
+  ${field('Current CTC (LPA)','cur','preferences.current_ctc_lpa',pr.current_ctc_lpa,'number')}
+  ${field('Expected CTC (LPA)','exp','preferences.expected_ctc_lpa',pr.expected_ctc_lpa,'number')}
+  ${field('Notice period (days)','np','preferences.notice_period_days',pr.notice_period_days,'number')}
+  ${field('Cities you really accept to relocate to','rc','preferences.relocate_cities',pr.relocate_cities)}
+  ${field('Skip jobs whose title has','bw','preferences.blocked_title_words',pr.blocked_title_words)}
+  ${field('Never apply to these companies','bc','preferences.blocked_companies',pr.blocked_companies)}</div></div>
+ <div class="card"><h2>Years of experience per skill</h2><p class="hint">Counted from your role dates where the skill is mentioned, so it is a minimum. Total experience in your resume is <b>${esc(a.total_years??'?')}</b> years. Raise a number only if it is true. A blank skill means: questions about it are skipped, never guessed.</p>
+  <div class="grid" style="margin-bottom:12px">${field('Total years of experience','ty','answers.total_years',a.total_years,'number')}</div>
+  <table><tr><th>Skill</th><th>Years</th><th>Source</th></tr>${skills.map(s=>{const k='answers.skill_years.'+s,v=(a.skill_years||{})[s];
+   return `<tr><td>${esc(s)}</td><td><input type="number" step="any" data-sk="${esc(s)}" value="${v??''}" oninput="dirty=true"></td><td>${badge(k,v==null)}</td></tr>`}).join('')}</table>
+  <p style="margin-top:12px"><button class="btn sec sm" onclick="addSkill()">+ Add a skill</button></p></div>
+ <div class="card"><h2>Your own answer rules</h2><p class="hint">First matching rule wins. "Match" is a pattern on the question text, for example <code>face.to.face</code>.</p>
+  <table id="rules"><tr><th>Question contains (pattern)</th><th>Answer</th><th></th></tr>${(a.rules||[]).map(r=>ruleRow(r.match,r.answer)).join('')}</table>
+  <p style="margin-top:12px"><button class="btn sec sm" onclick="$('#rules').insertAdjacentHTML('beforeend',ruleRow('',''));dirty=true">+ Add a rule</button></p></div>
+ <div class="card"><h2>Profile refresh (Naukri headline, twice a day)</h2><p class="hint">Morning sets version B, evening puts your original headline (A) back, so your profile shows as recently updated. Version B is only used after you approve it, and every word must be true.</p>
+  <label class="f">Version B headline <span class="badge ${(p.refresh||{}).headline_b?'b-you':'b-need'}">${(p.refresh||{}).headline_b?'your input':'needs you'}</span></label>
+  <textarea id="hb" rows="3" oninput="dirty=true">${esc((p.refresh||{}).headline_b||'')}</textarea>
+  <p class="hint" style="margin:8px 0">Suggestion from your resume: <i>${esc(S.suggested_headline)}</i> <a class="reset" onclick="$('#hb').value=S.suggested_headline;dirty=true">use this</a></p>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="ha" ${(p.refresh||{}).approved?'checked':''} onchange="dirty=true"> I approve this headline (all of it is true)</label></div>
+ <div class="card"><h2>Connection notes and daily limits</h2><div class="grid">
+  ${field('Your title in connection notes','mt','connect.my_title',cn.my_title)}
+  <div><label class="f">Note length limit <span class="badge b-you">your input</span></label><input type="number" id="nl" value="${cn.note_limit??''}" placeholder="${S.note_default} (300 Premium)" oninput="dirty=true"></div>
+  <div><label class="f">Naukri applies per day</label><input type="number" id="l1" value="${l.naukri_applies_per_day??''}" placeholder="${D.naukri_applies_per_day}" oninput="dirty=true"></div>
+  <div><label class="f">LinkedIn applies per day</label><input type="number" id="l2" value="${l.linkedin_applies_per_day??''}" placeholder="${D.linkedin_applies_per_day}" oninput="dirty=true"></div>
+  <div><label class="f">Connection requests per day</label><input type="number" id="l3" value="${l.connection_requests_per_day??''}" placeholder="${D.connection_requests_per_day}" oninput="dirty=true"></div>
+  <div><label class="f">Messages per day</label><input type="number" id="l4" value="${l.messages_per_day??''}" placeholder="${D.messages_per_day}" oninput="dirty=true"></div></div></div>
+ <div class="savebar"><label><input type="checkbox" id="rv" ${a.reviewed?'checked':''} onchange="dirty=true"> My answers are true (real applying stays locked until ticked)</label>
+  <span style="flex:1"></span><button class="btn ok" onclick="saveProfile()">Save profile</button></div>`}
+const ruleRow=(m,a)=>`<tr><td><input type="text" class="rm" value="${esc(m)}" oninput="dirty=true"></td><td><input type="text" class="ra" value="${esc(a)}" style="max-width:160px" oninput="dirty=true"></td><td><button class="btn ghost sm" onclick="this.closest('tr').remove();dirty=true">Remove</button></td></tr>`;
+function addSkill(){const s=prompt('Skill name (lowercase), e.g. kafka');if(!s)return;S.profile.answers.skill_years=S.profile.answers.skill_years||{};if(!(s.toLowerCase() in S.profile.answers.skill_years)){S.profile.answers.skill_years[s.toLowerCase()]=null}vProfile()}
+const nv=id=>{const v=$(id).value;return v===''?null:Number(v)};
+async function saveProfile(){const sy={};document.querySelectorAll('[data-sk]').forEach(i=>{if(i.value!=='')sy[i.dataset.sk]=Number(i.value)});
+ const rules=[...document.querySelectorAll('#rules tr')].slice(1).map(r=>({match:r.querySelector('.rm').value.trim(),answer:r.querySelector('.ra').value.trim()})).filter(r=>r.match&&r.answer);
+ const body={preferences:{target_titles:uncsv($('#t').value),locations:uncsv($('#lo').value),current_city:$('#cc').value.trim(),experience_years:nv('#ey'),
+  current_ctc_lpa:nv('#cur'),expected_ctc_lpa:nv('#exp'),notice_period_days:nv('#np'),relocate_cities:uncsv($('#rc').value),
+  blocked_title_words:uncsv($('#bw').value),blocked_companies:uncsv($('#bc').value)},
+  answers:{total_years:nv('#ty'),skill_years:sy,rules,reviewed:$('#rv').checked},
+  connect:{my_title:$('#mt').value.trim(),note_limit:nv('#nl')},
+  refresh:{headline_b:$('#hb').value.trim(),approved:$('#ha').checked},
+  limits:{naukri_applies_per_day:nv('#l1'),linkedin_applies_per_day:nv('#l2'),connection_requests_per_day:nv('#l3'),messages_per_day:nv('#l4')}};
+ await post('/api/profile',body);dirty=false;await load();toast('Profile saved')}
+/* ---------- run tab ---------- */
+function vRun(){const dis=S.running?'disabled':'';const b=(c,t,k='')=>`<button class="btn ${k}" ${dis} onclick="runCmd('${c}')">${t}</button>`;
+ $('#main').innerHTML=`<h1>Run</h1><p class="sub">You can use just one site. Sign in only to the site you want.</p>
+ <div class="steps"><div class="card"><h2>① Sign in</h2><p class="hint">A Chrome window opens on the real site. Sign in yourself, then close that window. Your password is never typed here.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${b('login naukri','Naukri','sec')}${b('login linkedin','LinkedIn','sec')}</div>
+  <p class="hint" style="margin:12px 0 0">${S.signed_in?'✓ A saved sign-in session exists.':'No saved session yet.'}</p></div>
+ <div class="card"><h2>② Dry run first</h2><p class="hint">Searches and lists what it would do. Nothing is applied or sent.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${b('apply naukri dry','Naukri','ghost')}${b('apply linkedin dry','LinkedIn','ghost')}${b('apply connect dry','Connect','ghost')}${b('apply message dry','Message','ghost')}</div></div>
+ <div class="card"><h2>③ Small real run</h2><p class="hint">Limit of 3 first. Watch the Chrome window.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${b('apply naukri limit=3','Naukri · 3','ok')}${b('apply linkedin limit=3','LinkedIn · 3','ok')}${b('apply connect limit=2','Connect · 2','ok')}${b('apply message limit=1','Message · 1','ok')}</div></div></div>
+ <div class="card"><h2>Profile refresh</h2><p class="hint">Set the headline now. Needs a saved Naukri sign-in and an approved version B (Profile tab). Twice-a-day scheduling: see the manual.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${b('refresh b','Set version B','sec')}${b('refresh a','Restore version A','sec')}</div></div>
+ <div class="card"><h2>Live output ${S.running?'<button class="btn bad sm" style="float:right" onclick="stopRun()">Stop</button>':''}</h2><pre id="log">${esc((S.log||[]).join('\n'))||'Nothing running.'}</pre></div>`}
+async function runCmd(c){await post('/api/run',{cmd:c});await load();toast('Started: '+c)}
+async function stopRun(){await post('/api/stop');await load();toast('Stopped')}
+/* ---------- todo + logs ---------- */
+async function vTodo(){$('#main').innerHTML='<h1>Company-site jobs</h1><div class="card">Loading…</div>';const rows=await api('/api/todo');const st=['todo','done','skip'];
+ $('#main').innerHTML=`<h1>Company-site jobs</h1><p class="sub">These only accept applications on the company's own site. Open, apply yourself, then mark done.</p>
+ <div class="card">${rows.length?`<table><tr><th>Date</th><th>Site</th><th>Job</th><th>Company</th><th>Link</th><th>Status</th></tr>`+rows.slice().reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.site)}</td><td><b>${esc(r.title)}</b><br><span style="color:var(--mut);font-size:12.5px">${esc(r.note)}</span></td><td>${esc(r.company)}</td>
+  <td><a href="${esc(r.url)}" target="_blank" rel="noopener">Open job ↗</a></td><td><select onchange="mark('${r.site}','${r.job_id}',this.value)">${st.map(s=>`<option ${s==r.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+'</table>':'Nothing saved yet. Run a dry run or a real run.'}</div>`}
+async function mark(s,j,v){await api(`/api/todo/${s}/${j}/${v}`,{method:'POST'});toast('Marked '+v)}
+async function vLogs(){const names=await api('/api/runs');runName=runName||names[0];const rows=runName?await api('/api/runs/'+runName):[];
+ $('#main').innerHTML=`<h1>Run logs</h1><p class="sub">Every job or person from a run, with the result and a link.</p><div class="card">${names.length?`<select style="max-width:300px;margin-bottom:12px" onchange="runName=this.value;vLogs()">${names.map(n=>`<option ${n==runName?'selected':''}>${n}</option>`).join('')}</select>
+  <table><tr><th>Time</th><th>Result</th><th>Job / person</th><th>Note</th><th>Link</th></tr>`+rows.map(r=>`<tr><td>${esc(r.time)}</td><td class="res r-${esc(r.result)}">${esc(r.result)}</td><td>${esc(r.title)}</td><td style="color:var(--mut)">${esc(r.note)}</td><td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">open ↗</a>`:''}</td></tr>`).join('')+'</table>':'No runs yet.'}</div>`}
+load();setInterval(async()=>{if(!S)return;if(S.running||tab=='run'){const s=await api('/api/state');S=s;navDraw();if(tab=='run'){const l=$('#log');if(l){l.textContent=(s.log||[]).join('\n')||'Nothing running.';l.scrollTop=1e9}}}},2500);
+window.onbeforeunload=()=>dirty?'':undefined;
+</script></body></html>

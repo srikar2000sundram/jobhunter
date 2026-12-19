@@ -1,0 +1,74 @@
+# Website addresses, page selectors and button wording.
+# When Naukri or LinkedIn change their pages, this is the file to fix (not the Python code).
+
+naukri:
+  login_url: https://www.naukri.com/nlogin/login
+  check_url: https://www.naukri.com/mnjuser/profile
+  search_url: "https://www.naukri.com/{slug}-jobs{loc}?experience={years}&jobAge={days}"
+  location_part: "-in-{city}"
+  job_path_marker: /job-listings
+  not_signed_in_url_hint: login
+  selectors:
+    result_link: a.title
+    apply_button: "#apply-button"
+    company_site_button: "#company-site-button"
+    chat_drawer: .chatbot_Drawer
+    chat_bot_message: .chatbot_Drawer .botMsg
+    chat_radio: .chatbot_Drawer input.ssrc__radio
+    chat_radio_label: .chatbot_Drawer label.ssrc__label
+    chat_text_box: .chatbot_Drawer .chatbot_InputContainer .textArea
+    chat_close: .chatbot_Nav .crossIcon
+  text:
+    apply_label: apply            # button text (lowercase) that means "direct apply"
+    skip_question: Skip this question
+    save: Save
+    quota_message: daily quota
+  result_param: multiApplyResp
+  result_page_marker: saveApply
+  result_codes: {applied: 200, already: 409001, quota: 403009, chat_blocked: 406}
+
+linkedin:
+  login_url: https://www.linkedin.com/login
+  feed_url: https://www.linkedin.com/feed/
+  job_url: "https://www.linkedin.com/jobs/view/{job_id}/"
+  guest_search_url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search
+  connections_url: https://www.linkedin.com/mynetwork/invite-connect/connections/
+  not_signed_in_url_pattern: 'login|authwall|signup|checkpoint'
+  user_agent: Mozilla/5.0
+  dialog: "dialog, [role=dialog]"
+  text:
+    easy_apply: '^\s*Easy Apply'
+    external_apply: '^\s*Apply\b(?! now on)'
+    already_applied: 'Application submitted|Applied \d'
+    daily_limit: 'reached.*limit'
+    paused: 'temporarily paused|fast pace'
+    sent: 'application (was )?sent'
+    weekly_invite_limit: 'weekly invitation limit|reached the (weekly )?limit'
+    invite_sent: 'Invitation sent|\bPending\b'
+    submit_button: '^Submit application'
+    review_button: '^Review'
+    next_button: '^(Next|Continue)'
+    dismiss_button: 'dismiss|close'
+    discard_button: '^discard'
+    add_note_button: '^Add a note$'
+    send_button: '^Send( invitation)?$'
+    connect_button: '^(Invite .* to connect|Connect)$'
+    more_button: '^More( actions)?$'
+    connect_menu_item: '^Connect$|Invite .* to connect'
+    hiring_team_heading: '^meet the hiring team$'
+  selectors:
+    form_error: "dialog [role=alert], dialog .artdeco-inline-feedback--error"
+    note_box: "dialog textarea, [role=dialog] textarea, textarea#custom-message"
+    menu: "div[role=menu] , .artdeco-dropdown__content"
+    message_box: "div.msg-form__contenteditable[contenteditable=true], div[role=textbox][contenteditable=true]"
+    file_input: "input[type=file]"
+    connection_card: "main li"
+
+# Naukri profile page (used by the headline refresh)
+naukri_profile:
+  profile_url: https://www.naukri.com/mnjuser/profile
+  edit_button_name: Edit resume headline
+  text_box: "textarea:visible"
+  save_text: Save
+  timeouts_ms: {page: 60000, button: 45000, box: 20000}
+  compare_chars: 80             # how much of the headline must show on the page to count as saved

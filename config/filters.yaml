@@ -1,0 +1,43 @@
+# Rules that decide what to skip, whom to contact and what never to answer.
+# All are plain lists or regexes: edit freely.
+
+# Starting value for profile.preferences.blocked_title_words (each person edits their own).
+default_blocked_title_words:
+  [architect, manager, data scientist, tester, qa, devops, sap, salesforce, ".net", php]
+
+# Title words that do not count as a "match" in the relevance check.
+generic_title_words: [engineer, developer, software, senior, junior, lead, manager, the, and]
+
+# Keywords added to the relevance check when the profile has any of these.
+relevance_trigger_words: [ai, generative, python]
+relevance_extra_words: [ai, ml, llm, genai, agentic, python]
+
+# Never answered, never typed (case-insensitive regex).
+never_answer_pattern: '\bpan\b|aadhaa?r|passport|date of birth|\bdob\b|birth ?date|password|otp|bank account|ifsc|ssn|social security|driving licen|voter'
+
+# Question wording the answer engine recognises (case-insensitive regex).
+question_patterns:
+  ctc: 'ctc|salary|compensation|package'
+  expected: 'expect|desired|asking'
+  lakh_unit: 'lakh|lpa|\blac'
+  notice: 'notice|how soon|join(ing)? (in|within)|how many days'
+  years: 'years?|experience|how long|how many'
+  yes_no_start: '^(do|are|have|did|can|will|is) '
+  total_years: 'total|overall|relevant|work experience|professional|it experience'
+  relocate: 'relocat|willing to (work|move|shift)|comfortable (with|working)|commut|work (from|in|at) (the )?(office|location)|hybrid|onsite|on-site'
+  living: '(currently|presently).*(resid|located|based|liv)|do you .*(live|reside)'
+  hands_on: '(experience|worked|hands.?on|proficien|familiar|knowledge).*'
+
+city_words:
+  [noida, delhi, gurgaon, gurugram, ghaziabad, faridabad, bengaluru, bangalore, pune, mumbai,
+   chennai, hyderabad, kolkata, jaipur, indore, ahmedabad, coimbatore, kochi, chandigarh,
+   mohali, nagpur, remote]
+
+# Message step: who is suitable to message (regex, case-insensitive).
+message_people:
+  want: 'recruit|talent|hiring|\bhr\b|human resources|people (partner|ops|operations)|acquisition|staffing|sourcer|manager|\blead\b|\bhead\b|director'
+  not_want: 'student|intern\b|founder|co-founder|\bceo\b|alliances?|sales|marketing'
+  engineer_words: 'engineer|developer|analyst|scientist|consultant'
+  engineer_exception: 'manager|\blead\b|head|director|recruit|talent|\bhr\b'
+  already_sent_phrase: 'sharing my resume'
+  sent_confirm_phrase: 'thank you for connecting'

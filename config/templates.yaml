@@ -1,0 +1,19 @@
+# Message wording. Placeholders: {first} {name} {about} {role} {company} {job_id}
+# {about} becomes ", a <your title> (3+ yrs, skill, skill...)" or is dropped if too long.
+# Only facts from the resume and profile are filled in. Do not add claims here.
+
+connect_note: >-
+  Hi {first}, I am {name}{about}. I would like to connect regarding the {role} role at
+  {company} (job ID {job_id}).
+
+message_plain: >-
+  Hi {first}, thank you for connecting. I am {name}{about}. I am sharing my resume; please
+  consider me for any suitable openings. Thank you.
+
+message_with_job: >-
+  Hi {first}, thank you for connecting. I am {name}{about}. I saw the {role} role at
+  {company}, job ID {job_id}: {job_link} I am sharing my resume; please consider me for this
+  or any other suitable opening. Thank you.
+
+fallback_company: your company
+fallback_first_name: there

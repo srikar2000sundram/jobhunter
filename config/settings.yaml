@@ -1,0 +1,88 @@
+# Tunable behaviour. Nothing in the Python code decides these numbers.
+# Personal values (CTC, cities, answers) live in profile.yaml, not here.
+
+ui:
+  host: 127.0.0.1          # keep this local; never 0.0.0.0
+  port: 8791
+  max_upload_bytes: 10000000
+
+browser:
+  channel: chrome          # uses the Chrome installed on this computer
+  headless: false          # Naukri blocks headless browsers
+  viewport: {width: 1400, height: 900}
+
+pacing:
+  delay_seconds_between_actions: [6, 14]   # random pause between jobs / people
+  search_pause_seconds: [2, 5]             # pause between search pages
+  settle_ms:                               # waits after opening a page
+    naukri_job: 3500
+    naukri_chat_step: 1800
+    linkedin_feed: 3500
+    linkedin_job: 5000
+    linkedin_after_click: 2500
+    linkedin_form_step: 2300
+    linkedin_hiring_team: 9000
+    linkedin_profile: 4500
+    linkedin_connections: 5000
+    linkedin_thread: 9000
+  micro_ms:                                # short waits between clicks
+    menu_open: 800
+    after_connect_click: 1500
+    note_box: 700
+    after_invite_send: 2000
+    after_attach: 2500
+    after_typing: 700
+    after_message_send: 3000
+    scroll_step: 1200
+    apply_poll: 1000
+    after_chat: 2500
+    login_check: 3000
+    form_fill: 500
+    dialog_close: 900
+    discard: 500
+
+daily_limits_default:      # copied into a new profile.yaml; edit there per person
+  naukri_applies_per_day: 40
+  linkedin_applies_per_day: 30
+  connection_requests_per_day: 20
+  messages_per_day: 20
+
+search:
+  naukri_max_titles: 6
+  naukri_job_age_days: 1
+  linkedin_max_titles: 8
+  linkedin_pages: 2
+  linkedin_page_size: 10
+  linkedin_posted_within_seconds: 86400
+  linkedin_other_jobs_limit: 30       # non-Easy-Apply jobs saved to the todo list per run
+  default_location: India             # LinkedIn search location when the profile has none
+  experience_codes:                   # years of experience -> LinkedIn f_E codes
+    - {max_years: 1, codes: "1,2"}
+    - {max_years: 4, codes: "2,3"}
+    - {max_years: 99, codes: "3,4"}
+
+actions:
+  naukri_chat_max_steps: 14
+  naukri_typing_delay_ms: 70
+  linkedin_form_max_steps: 10
+  connect_max_jobs_per_run: 40
+  connect_people_per_job: 2
+  message_scan_recent_connections: 60
+  message_scroll_rounds: 6
+  http_timeout_seconds: 25
+
+notes:
+  default_note_limit: 200             # LinkedIn free accounts; Premium allows 300
+  default_skill_count_in_note: 4
+
+# Profile refresh: swap the Naukri headline between two approved versions so the profile shows as
+# "recently updated". Morning sets version B, evening puts back version A (the original headline).
+refresh:
+  morning_time: "08:30"
+  evening_time: "19:30"
+  morning_version: b
+  evening_version: a
+  suggest_skill_count: 6        # how many resume skills the suggested headline lists
+  task_prefix: JobbotRefresh    # name of the Windows scheduled tasks
+  task_minutes_limit: 15
+  after_save_wait_ms: 3000

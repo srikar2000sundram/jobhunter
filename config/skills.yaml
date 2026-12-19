@@ -1,0 +1,74 @@
+# Words the resume scanner looks for. A skill is listed in the profile ONLY if the word
+# really appears in the resume. Add your own words here.
+skills:
+  - Python
+  - FastAPI
+  - Flask
+  - Django
+  - LangChain
+  - LangGraph
+  - LlamaIndex
+  - Semantic Kernel
+  - RAG
+  - MCP
+  - Azure OpenAI
+  - OpenAI
+  - LiteLLM
+  - RAGAS
+  - Prompt Engineering
+  - Fine-tuning
+  - Vector DB
+  - PostgreSQL
+  - Redis
+  - MongoDB
+  - SQL
+  - SQLAlchemy
+  - Docker
+  - Kubernetes
+  - AWS
+  - Azure
+  - GCP
+  - Snowflake
+  - REST
+  - GraphQL
+  - Pytest
+  - Git
+  - Java
+  - JavaScript
+  - React
+  - Spark
+  - PyTorch
+  - TensorFlow
+  - Hugging Face
+  - Pandas
+  - NumPy
+
+# If any of these skills is found, the profile gets the "genai" aliases below.
+genai_hint_skills:
+  [RAG, LangChain, LangGraph, LlamaIndex, Semantic Kernel, OpenAI, Azure OpenAI, LiteLLM,
+   Prompt Engineering, MCP]
+genai_aliases: [llm, generative ai, gen ai, genai, agentic, ai]
+
+# Suggested search titles. First matching rule adds its titles.
+title_suggestions:
+  - if_any_skill: [RAG, LangChain, LangGraph, LlamaIndex, Semantic Kernel, OpenAI, Azure OpenAI, LiteLLM, Prompt Engineering, MCP]
+    titles: [Generative AI Engineer, AI Engineer, Agentic AI Engineer]
+  - if_any_skill: [Python]
+    titles: [Python Developer, Python Backend Developer]
+fallback_title: "FILL ME: target job title"
+
+# How roles are read from the resume. A role header line holds a date range, e.g.
+# "Software Engineer   October 2025 - Present". The text under it (until the next header)
+# is that role's block; skills found in the block get that role's months.
+month_names: [jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec]
+present_words: [present, current, till date, ongoing, now]
+role_date_pattern: '((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{4})\s*(?:–|—|-|to)\s*((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{4}|Present|Current|Till date|Ongoing)'
+role_location_pattern: '([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)*),\s*[A-Z][A-Za-z]{1,}\s*$'
+education_words: 'university|college|institute|school|b\.?\s?tech|bachelor|master|m\.?\s?tech|diploma|cgpa|degree'
+degree_pattern: 'B\.?\s?Tech|B\.?\s?E\b|M\.?\s?Tech|MBA|B\.?\s?Sc|M\.?\s?Sc|BCA|MCA|Bachelor|Master'
+skill_years_step_months: 6          # skill years are rounded down to steps of this many months
+
+# Regex that reads "3+ years" from the resume text.
+years_pattern: '(\d+)\s*\+?\s*years'
+email_pattern: '[\w.+-]+@[\w-]+\.[\w.-]+'
+phone_pattern: '(?:\+?\d{1,3}[\s-]?)?\d{10}'

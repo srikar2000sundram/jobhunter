@@ -1,0 +1,13 @@
+.env
+.venv/
+.browser_profile/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+uv.lock.bak
+.architectiq/
+runs/
+profile.yaml
+resume/
+*.pdf

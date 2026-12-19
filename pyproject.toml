@@ -1,0 +1,34 @@
+[project]
+name = "jobbot"
+version = "0.2.0"
+description = "Resume-driven job applying for Naukri and LinkedIn, with a terminal menu and a local web UI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright",   # drives a real Chrome window
+    "pypdf",        # reads the resume PDF
+    "pyyaml",       # reads config/*.yaml and profile.yaml
+    "requests",     # LinkedIn guest search
+    "fastapi",      # web UI backend
+    "uvicorn",      # web server
+]
+
+[project.scripts]
+jobbot = "jobbot.interfaces.terminal:main"        # terminal menu
+jobbot-ui = "jobbot.interfaces.web.app:main"      # web UI
+jobbot-run = "jobbot.interfaces.runner:main"      # non-interactive runs (used by the UI)
+jobbot-refresh = "jobbot.interfaces.refresh_cli:main"  # twice-a-day Naukri headline refresh
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jobbot"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
